@@ -4,7 +4,7 @@
   "naive_model": "Naive (Persistence)",
   "pasar_fokus": "Pasar Tradisional",
   "strategi": "Target perubahan harga harian (dy_t = y_t - Harga_Lag1), dikonversi ke Rupiah (Harga_Lag1 + dy_hat)",
-  "sumber_data": "Fallback CSV (data/processed/01_clean.csv)",
+  "sumber_data": "SQLite Warehouse (warehouse/cabai_medan.db)",
   "split": {
     "train": "2020-01-28 s.d. 2024-12-31",
     "test": "2025-01-01 s.d. 2026-01-29",
@@ -55,7 +55,7 @@
         "MAPE": 6.8655,
         "R2": 0.90911
       },
-      "waktu_latih_detik": 0.01
+      "waktu_latih_detik": 0.02
     },
     {
       "model": "Ridge Regression (Baseline)",
@@ -75,7 +75,7 @@
         "MAPE": 6.9491,
         "R2": 0.91006
       },
-      "waktu_latih_detik": 0.22
+      "waktu_latih_detik": 0.25
     },
     {
       "model": "Random Forest",
@@ -99,7 +99,7 @@
         "MAPE": 6.8519,
         "R2": 0.9092
       },
-      "waktu_latih_detik": 33.29
+      "waktu_latih_detik": 30.64
     },
     {
       "model": "XGBoost",
@@ -126,7 +126,7 @@
         "MAPE": 6.8157,
         "R2": 0.90978
       },
-      "waktu_latih_detik": 14.69
+      "waktu_latih_detik": 16.34
     },
     {
       "model": "LightGBM",
@@ -155,7 +155,7 @@
         "MAPE": 6.7802,
         "R2": 0.90997
       },
-      "waktu_latih_detik": 9.75
+      "waktu_latih_detik": 10.72
     }
   ],
   "feature_importance": {
@@ -313,5 +313,118 @@
       "hari_menuju_idul_fitri": 185,
       "is_musim_hujan": 1
     }
-  ]
+  ],
+  "eksperimen_ablasi_m13": {
+    "deskripsi": "Evaluasi ablasi M13 menindaklanjuti temuan Error Analysis M12: menghapus fitur konstan Level_Rantai_Pasok (bobot 0,00% pada Pasar Tradisional) dan menambahkan 3 fitur koreksi pasca-lonjakan (mean-reversion) berbasis data <= H-1.",
+    "fitur_tambahan": [
+      "Deviasi_Lag1_MA7",
+      "Momentum_Lag1_Lag5",
+      "Spread_Trad_PB_Lag1"
+    ],
+    "hasil": [
+      {
+        "eksperimen": "V0_Baseline_12f_RF",
+        "model": "Random Forest",
+        "n_fitur": 12,
+        "cv": {
+          "MAE": 2298.16,
+          "RMSE": 4679.74,
+          "MAPE": 5.6259,
+          "R2": 0.91811
+        },
+        "test": {
+          "MAE": 3335.39,
+          "RMSE": 5558.99,
+          "MAPE": 6.8519,
+          "R2": 0.9092
+        }
+      },
+      {
+        "eksperimen": "V1_DropConst_11f_RF",
+        "model": "Random Forest",
+        "n_fitur": 11,
+        "cv": {
+          "MAE": 2298.66,
+          "RMSE": 4679.86,
+          "MAPE": 5.6273,
+          "R2": 0.91811
+        },
+        "test": {
+          "MAE": 3335.85,
+          "RMSE": 5558.69,
+          "MAPE": 6.8535,
+          "R2": 0.90921
+        }
+      },
+      {
+        "eksperimen": "V2_MeanRev_14f_RF",
+        "model": "Random Forest",
+        "n_fitur": 14,
+        "cv": {
+          "MAE": 2298.76,
+          "RMSE": 4680.0,
+          "MAPE": 5.6275,
+          "R2": 0.9181
+        },
+        "test": {
+          "MAE": 3336.5,
+          "RMSE": 5558.83,
+          "MAPE": 6.8554,
+          "R2": 0.90921
+        }
+      },
+      {
+        "eksperimen": "V1_DropConst_11f_LGB",
+        "model": "LightGBM",
+        "n_fitur": 11,
+        "cv": {
+          "MAE": 2304.08,
+          "RMSE": 4669.43,
+          "MAPE": 5.6415,
+          "R2": 0.91847
+        },
+        "test": {
+          "MAE": 3322.42,
+          "RMSE": 5535.51,
+          "MAPE": 6.7802,
+          "R2": 0.90997
+        }
+      },
+      {
+        "eksperimen": "V2_MeanRev_14f_LGB",
+        "model": "LightGBM",
+        "n_fitur": 14,
+        "cv": {
+          "MAE": 2303.87,
+          "RMSE": 4669.12,
+          "MAPE": 5.6431,
+          "R2": 0.91848
+        },
+        "test": {
+          "MAE": 3268.58,
+          "RMSE": 5465.66,
+          "MAPE": 6.723,
+          "R2": 0.91222
+        }
+      },
+      {
+        "eksperimen": "V2_MeanRev_14f_XGB",
+        "model": "XGBoost",
+        "n_fitur": 14,
+        "cv": {
+          "MAE": 2320.94,
+          "RMSE": 4667.19,
+          "MAPE": 5.6939,
+          "R2": 0.91855
+        },
+        "test": {
+          "MAE": 3321.32,
+          "RMSE": 5535.41,
+          "MAPE": 6.8088,
+          "R2": 0.90997
+        }
+      }
+    ],
+    "keputusan": "Random Forest (12 fitur) tetap dipertahankan sebagai model produksi utama sesuai aturan seleksi objektif bebas leakage berdasarkan CV MAE terendah (Rp2.298,16 vs Rp2.303,87), sedangkan V2_MeanRev_14f_LGB mencatat peningkatan uji out-of-time terbaik (Test MAE Rp3.268,58, RMSE Rp5.465,66, MAPE 6,72%, R2 0,9122) sebagai kandidat kuat pembaruan berikutnya."
+  }
 }
