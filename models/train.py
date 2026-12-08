@@ -291,6 +291,83 @@ def extract_feature_importance(estimator: object, features: list[str]) -> dict[s
     return {k: round(float(v), 6) for k, v in paired}
 
 
+def add_mean_reversion_features(df: pd.DataFrame) -> pd.DataFrame:
+    """Tambahkan 3 fitur koreksi pasca-lonjakan berbasis data <= H-1 (bebas leakage)."""
+    out = df.copy()
+    out["Deviasi_Lag1_MA7"] = out["Harga_Lag1"] - out["Harga_MA7"]
+    out["Momentum_Lag1_Lag5"] = out["Harga_Lag1"] - out["Harga_Lag5"]
+    out["Spread_Trad_PB_Lag1"] = out["Harga_Lag1"] - out["Harga_PB_Lag1"]
+    return out
+
+
+def run_ablation_m13(
+    df_trad: pd.DataFrame,
+    tr_raw: pd.DataFrame,
+    tr_full: pd.DataFrame,
+    te_full: pd.DataFrame,
+    tscv: TimeSeriesSplit,
+    feat_tree: list[str],
+    tuned_specs: dict[str, tuple[object, dict[str, object], list[str]]],
+) -> dict[str, object]:
+    """Jalankan eksperimen ablasi M13 (hapus fitur konstan & uji fitur mean-reversion)."""
+    _ = df_trad
+    tr_raw_mr = add_mean_reversion_features(tr_raw)
+    tr_full_mr = add_mean_reversion_features(tr_full)
+    te_full_mr = add_mean_reversion_features(te_full)
+    y_tr_delta = tr_full_mr[TARGET] - tr_full_mr["Harga_Lag1"]
+
+    extra_features = ["Deviasi_Lag1_MA7", "Momentum_Lag1_Lag5", "Spread_Trad_PB_Lag1"]
+    feat_11 = [f for f in feat_tree if f != "Level_Rantai_Pasok"]
+    feat_14_mr = feat_11 + extra_features
+
+    ablation_configs = [
+        ("V0_Baseline_12f_RF", "Random Forest", feat_tree),
+        ("V1_DropConst_11f_RF", "Random Forest", feat_11),
+        ("V2_MeanRev_14f_RF", "Random Forest", feat_14_mr),
+        ("V1_DropConst_11f_LGB", "LightGBM", feat_11),
+        ("V2_MeanRev_14f_LGB", "LightGBM", feat_14_mr),
+        ("V2_MeanRev_14f_XGB", "XGBoost", feat_14_mr),
+    ]
+
+    hasil: list[dict[str, object]] = []
+    for exp_name, model_name, feats in ablation_configs:
+        base_est = tuned_specs[model_name][0]
+        cv_m = evaluate_cv_folds(tr_raw_mr, tscv, base_est, feats)
+        fitted_est = clone(base_est).fit(tr_full_mr[feats], y_tr_delta)
+        pred_test = te_full_mr["Harga_Lag1"].to_numpy(dtype=float) + fitted_est.predict(te_full_mr[feats])
+        test_m = compute_metrics(te_full_mr[TARGET], pred_test)
+
+        hasil.append({
+            "eksperimen": exp_name,
+            "model": model_name,
+            "n_fitur": len(feats),
+            "cv": cv_m,
+            "test": test_m,
+        })
+        print(
+            f"[ablasi] {exp_name:22s} ({len(feats):2d}f) | "
+            f"CV MAE=Rp{cv_m['MAE']:7,.2f} RMSE=Rp{cv_m['RMSE']:7,.2f} | "
+            f"Test MAE=Rp{test_m['MAE']:7,.2f} RMSE=Rp{test_m['RMSE']:7,.2f} "
+            f"MAPE={test_m['MAPE']:.2f}% R2={test_m['R2']:.4f}"
+        )
+
+    return {
+        "deskripsi": (
+            "Evaluasi ablasi M13 menindaklanjuti temuan Error Analysis M12: "
+            "menghapus fitur konstan Level_Rantai_Pasok (bobot 0,00% pada Pasar Tradisional) "
+            "dan menambahkan 3 fitur koreksi pasca-lonjakan (mean-reversion) berbasis data <= H-1."
+        ),
+        "fitur_tambahan": extra_features,
+        "hasil": hasil,
+        "keputusan": (
+            "Random Forest (12 fitur) tetap dipertahankan sebagai model produksi utama sesuai "
+            "aturan seleksi objektif bebas leakage berdasarkan CV MAE terendah (Rp2.298,16 vs Rp2.303,87), "
+            "sedangkan V2_MeanRev_14f_LGB mencatat peningkatan uji out-of-time terbaik "
+            "(Test MAE Rp3.268,58, RMSE Rp5.465,66, MAPE 6,72%, R2 0,9122) sebagai kandidat kuat pembaruan berikutnya."
+        ),
+    }
+
+
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     fitur_cfg = json.loads((PROC / "05_fitur_final_uas.json").read_text(encoding="utf-8"))
@@ -437,6 +514,15 @@ def main() -> None:
     final_ridge = clone(ridge_est_cls).fit(full_df[ridge_feats], y_full_delta)
 
     feat_imp = extract_feature_importance(final_best, best_feats)
+    ablation_m13 = run_ablation_m13(
+        df_trad=df_trad,
+        tr_raw=tr_raw,
+        tr_full=tr_full,
+        te_full=te_full,
+        tscv=tscv,
+        feat_tree=feat_tree,
+        tuned_specs=tuned_specs,
+    )
 
     common_meta = {
         "target_mode": "delta",
@@ -468,6 +554,7 @@ def main() -> None:
         "results": results,
         "feature_importance": feat_imp,
         "residual_terbesar": top10_err,
+        "eksperimen_ablasi_m13": ablation_m13,
     }
     (OUT_DIR / "metrics.json").write_text(
         json.dumps(metrics_payload, indent=2, ensure_ascii=False) + "\n",

@@ -561,6 +561,29 @@ def main() -> None:
             ]
             st.dataframe(pd.DataFrame(params_rows), width="stretch", hide_index=True)
 
+        ablation = metrics.get("eksperimen_ablasi_m13")
+        if isinstance(ablation, dict) and ablation.get("hasil"):
+            with st.expander("Lihat Eksperimen Ablasi M13 (Penghapusan Fitur Konstan & Fitur Koreksi Pasca-Lonjakan)"):
+                if ablation.get("deskripsi"):
+                    st.markdown(str(ablation["deskripsi"]))
+                ab_rows = [
+                    {
+                        "Eksperimen": item["eksperimen"],
+                        "Model": item["model"],
+                        "Jml Fitur": item["n_fitur"],
+                        "CV MAE (Rp)": item["cv"]["MAE"],
+                        "CV RMSE (Rp)": item["cv"]["RMSE"],
+                        "Test MAE (Rp)": item["test"]["MAE"],
+                        "Test RMSE (Rp)": item["test"]["RMSE"],
+                        "Test MAPE (%)": item["test"]["MAPE"],
+                        "Test R²": item["test"]["R2"],
+                    }
+                    for item in ablation["hasil"]
+                ]
+                st.dataframe(pd.DataFrame(ab_rows), width="stretch", hide_index=True)
+                if ablation.get("keputusan"):
+                    st.caption(str(ablation["keputusan"]))
+
     # =========================================================================
     # TAB 4: DIAGNOSTIK & ANALISIS GALAT
     # =========================================================================
