@@ -90,6 +90,7 @@ def render_filter_global(df: pd.DataFrame) -> pd.DataFrame:
         min_value=tgl_min,
         max_value=tgl_max,
         key="filter_rentang_tanggal",
+        help="Pilih rentang awal dan akhir observasi (berlaku untuk seluruh halaman analitik).",
     )
 
     if isinstance(rentang_tgl, tuple) and len(rentang_tgl) == 2:
@@ -101,6 +102,7 @@ def render_filter_global(df: pd.DataFrame) -> pd.DataFrame:
         "Kategori Pasar",
         options=URUTAN_PASAR,
         key="filter_pasar",
+        help="Saring tingkat rantai pasok dari hulu (Produsen) hingga hilir (Pasar Modern).",
     )
 
     musim_opsi = sorted(df["musim"].dropna().unique().tolist())
@@ -108,15 +110,17 @@ def render_filter_global(df: pd.DataFrame) -> pd.DataFrame:
         "Musim",
         options=musim_opsi,
         key="filter_musim",
+        help="Saring berdasarkan musim (Hujan: Okt–Mar, Kemarau: Apr–Sep).",
     )
 
     status_libur = st.sidebar.radio(
         "Filter Hari Libur Nasional",
         options=["Semua Hari", "Hari Kerja Non-Libur", "Hari Libur Nasional"],
         key="filter_libur",
+        help="Pisahkan hari kerja normal dengan tanggal libur nasional Indonesia.",
     )
 
-    if st.sidebar.button("Reset Filter Global", use_container_width=True):
+    if st.sidebar.button("Reset Filter Global", width="stretch"):
         st.session_state["filter_rentang_tanggal"] = (tgl_min, tgl_max)
         st.session_state["filter_pasar"] = URUTAN_PASAR.copy()
         st.session_state["filter_musim"] = musim_opsi
