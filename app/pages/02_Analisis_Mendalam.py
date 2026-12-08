@@ -498,9 +498,9 @@ if not df_dd_base.empty:
             width="stretch",
             hide_index=True,
             column_config={
-                "Harga (Rp/kg)": st.column_config.NumberColumn(format="Rp%,.0f"),
-                "Perubahan Harian": st.column_config.NumberColumn(format="Rp%+,.0f"),
-                "Markup vs Produsen": st.column_config.NumberColumn(format="Rp%,.0f"),
+                "Harga (Rp/kg)": st.column_config.NumberColumn(format="Rp%,d"),
+                "Perubahan Harian": st.column_config.NumberColumn(format="Rp%,d"),
+                "Markup vs Produsen": st.column_config.NumberColumn(format="Rp%,d"),
                 "Curah Hujan (mm)": st.column_config.NumberColumn(format="%.1f mm"),
                 "Suhu (°C)": st.column_config.NumberColumn(format="%.1f °C"),
             },
