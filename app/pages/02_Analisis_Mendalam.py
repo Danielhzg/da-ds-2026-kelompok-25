@@ -126,8 +126,9 @@ if not df_heat.empty:
         labels=dict(x="Bulan", y="Tahun", color=f"{metrik_heat} Harga (Rp/kg)"),
         title=f"Peta Panas {metrik_heat} Harga {pasar_fokus} per Tahun × Bulan",
     )
+    fig_heat.update_yaxes(type="category")
     fig_heat.update_layout(height=390, margin=dict(l=20, r=20, t=50, b=20))
-    st.plotly_chart(fig_heat, use_container_width=True)
+    st.plotly_chart(fig_heat, width="stretch")
 else:
     st.info(f"Tidak ada data untuk {pasar_fokus} pada kombinasi Cross-Filter saat ini.")
 
@@ -160,7 +161,7 @@ with col_v:
         yaxis_tickformat=",.0f",
         margin=dict(l=20, r=20, t=50, b=20),
     )
-    st.plotly_chart(fig_violin, use_container_width=True)
+    st.plotly_chart(fig_violin, width="stretch")
 
 with col_h:
     st.subheader("3. Hierarki Musim → Kategori Hujan → Pasar")
@@ -199,7 +200,7 @@ with col_h:
                     title="Sunburst Proporsi Observasi & Rata-rata Harga (Musim × Hujan × Pasar)",
                 )
             fig_hier.update_layout(height=450, margin=dict(l=10, r=10, t=50, b=10))
-            st.plotly_chart(fig_hier, use_container_width=True)
+            st.plotly_chart(fig_hier, width="stretch")
         else:
             st.info("Data hierarki kosong untuk filter saat ini.")
 
@@ -231,13 +232,14 @@ if "kategori_hujan" in df_cf.columns:
         },
         title="Perbandingan Distribusi Harga menurut Kategori Hujan di Setiap Tingkat Pasar",
     )
+    fig_facet.update_yaxes(tickformat=",.0f")
+    fig_facet.for_each_annotation(lambda a: a.update(text=a.text.split("=")[-1]))
     fig_facet.update_layout(
         showlegend=False,
         height=520,
-        yaxis_tickformat=",.0f",
         margin=dict(l=20, r=20, t=60, b=20),
     )
-    st.plotly_chart(fig_facet, use_container_width=True)
+    st.plotly_chart(fig_facet, width="stretch")
 
 # -----------------------------------------------------------------------------
 # 5. Bubble Chart Transmisi Harga & 6. Tren Markup + Rolling Volatility
@@ -303,7 +305,7 @@ with col_b:
                 yaxis_tickformat=",.0f",
                 margin=dict(l=20, r=20, t=50, b=20),
             )
-            st.plotly_chart(fig_bubble, use_container_width=True)
+            st.plotly_chart(fig_bubble, width="stretch")
         else:
             st.info("Tidak ada tanggal berpasangan untuk Pedagang Besar & Pasar Tradisional pada filter ini.")
     else:
@@ -341,7 +343,7 @@ with col_m:
                     legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
                     margin=dict(l=20, r=20, t=50, b=20),
                 )
-                st.plotly_chart(fig_mk, use_container_width=True)
+                st.plotly_chart(fig_mk, width="stretch")
             else:
                 st.info("Pilih selain Produsen pada Filter Global untuk menampilkan grafik markup.")
 
@@ -374,7 +376,7 @@ with col_m:
                 legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
                 margin=dict(l=20, r=20, t=50, b=20),
             )
-            st.plotly_chart(fig_vol, use_container_width=True)
+            st.plotly_chart(fig_vol, width="stretch")
         else:
             st.info("Rentang data terlalu pendek (< 5 hari) untuk menghitung volatilitas bergulir 30 hari.")
 
@@ -463,7 +465,7 @@ if not df_dd_base.empty:
         )
         fig_dd.update_layout(height=360, yaxis_tickformat=",.0f", margin=dict(l=20, r=20, t=50, b=20))
 
-    st.plotly_chart(fig_dd, use_container_width=True)
+    st.plotly_chart(fig_dd, width="stretch")
 
     with st.expander("Lihat Tabel Rincian Harian (Level 3 Drill-Down)"):
         kolom_tampil = [
@@ -491,4 +493,23 @@ if not df_dd_base.empty:
             "is_imputasi": "Imputasi",
         }
         tampil_dd = tampil_dd.rename(columns=label_kolom)
-        st.dataframe(tampil_dd, use_container_width=True, hide_index=True)
+        st.dataframe(
+            tampil_dd,
+            width="stretch",
+            hide_index=True,
+            column_config={
+                "Harga (Rp/kg)": st.column_config.NumberColumn(format="Rp%,d"),
+                "Perubahan Harian": st.column_config.NumberColumn(format="Rp%,d"),
+                "Markup vs Produsen": st.column_config.NumberColumn(format="Rp%,d"),
+                "Curah Hujan (mm)": st.column_config.NumberColumn(format="%.1f mm"),
+                "Suhu (°C)": st.column_config.NumberColumn(format="%.1f °C"),
+            },
+        )
+        csv_dd = tampil_dd.to_csv(index=False).encode("utf-8")
+        nama_file_dd = f"rincian_{pasar_fokus.lower().replace(' ', '_')}_{tahun_pilih}.csv"
+        st.download_button(
+            label="⬇️ Unduh Data Drill-Down (CSV)",
+            data=csv_dd,
+            file_name=nama_file_dd,
+            mime="text/csv",
+        )

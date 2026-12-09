@@ -75,6 +75,7 @@ with k1:
         value=format_rupiah(harga_terakhir),
         delta=f"{delta_harian:+,.0f} ({delta_harian_pct:+.1f}%) vs hari sblm".replace(",", "."),
         delta_color="inverse",
+        help="Harga penutupan terakhir pada periode filter dibandingkan hari kerja sebelumnya (merah = naik, hijau = turun).",
     )
 with k2:
     st.metric(
@@ -82,6 +83,7 @@ with k2:
         value=format_rupiah(rata_periode),
         delta=f"{delta_rata:+,.0f} ({delta_rata_pct:+.1f}%) paruh akhir vs awal".replace(",", "."),
         delta_color="inverse",
+        help="Rata-rata harga pada rentang filter, dibandingkan antara separuh akhir dan separuh awal periode.",
     )
 with k3:
     st.metric(
@@ -89,13 +91,15 @@ with k3:
         value=f"{format_rupiah(df_kpi['harga_cabai_keriting'].std() if len(df_kpi) > 1 else 0)} ({cv_periode:.1f}%)",
         delta=f"{delta_std:+,.0f} paruh akhir vs awal".replace(",", "."),
         delta_color="inverse",
+        help="Simpangan baku dan Coefficient of Variation (CV = Std. Dev / Rata-rata × 100%) sebagai ukuran gejolak harga.",
     )
 with k4:
     st.metric(
-        label=f"Rata-rata Markup vs Produsen",
+        label="Rata-rata Markup vs Produsen",
         value=format_rupiah(rata_markup),
         delta=f"{delta_markup:+,.0f} paruh akhir vs awal".replace(",", "."),
         delta_color="inverse",
+        help="Selisih rata-rata harga pasar terpilih terhadap harga tingkat Produsen pada hari yang sama.",
     )
 with k5:
     st.metric(
@@ -103,6 +107,7 @@ with k5:
         value=f"{persen_asli:.1f}%",
         delta=f"{jumlah_imputasi:,} baris imputasi libur".replace(",", "."),
         delta_color="off",
+        help="Persentase observasi langsung dari survei PIHPS; sisanya hasil forward-fill pada hari libur/kekosongan survei.",
     )
 
 st.divider()
@@ -199,7 +204,7 @@ fig.update_layout(
     margin=dict(l=20, r=20, t=50, b=20),
 )
 
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, width="stretch")
 
 st.subheader("Perbandingan Ringkas Antar Pasar")
 perbandingan = (
@@ -208,7 +213,7 @@ perbandingan = (
         Rata_Harga=("harga_cabai_keriting", "mean"),
         Harga_Min=("harga_cabai_keriting", "min"),
         Harga_Maks=("harga_cabai_keriting", "max"),
-        Rata_Markup=("markup_thd_produsen", "mean") if "markup_thd_produsen" in df_filtered.columns else ("harga_cabai_keriting", "count"),
+        Rata_Markup=("markup_thd_produsen", "mean") if "markup_thd_produsen" in df_filtered.columns else ("harga_cabai_keriting", lambda _: pd.NA),
         Hari_Imputasi=("is_imputasi", "sum"),
     )
     .reset_index()
@@ -224,4 +229,4 @@ perbandingan.columns = [
 for kol in ["Rata-rata Harga", "Harga Minimum", "Harga Maksimum", "Rata-rata Markup vs Produsen"]:
     perbandingan[kol] = perbandingan[kol].map(format_rupiah)
 
-st.dataframe(perbandingan, use_container_width=True, hide_index=True)
+st.dataframe(perbandingan, width="stretch", hide_index=True)

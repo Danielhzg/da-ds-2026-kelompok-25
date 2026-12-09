@@ -47,6 +47,12 @@ if df_filtered.empty:
     st.warning("Tidak ada data untuk kombinasi Filter Global saat ini. Silakan ubah filter di sidebar.")
     st.stop()
 
+if len(df_filtered) < len(df):
+    st.caption(
+        "Catatan: Kotak ringkasan narasi merangkum temuan statistik periode penuh (2019–2026), "
+        "sedangkan seluruh grafik di bawah menyesuaikan Filter Global yang sedang aktif."
+    )
+
 # -----------------------------------------------------------------------------
 # Pertanyaan 1: Tren & Volatilitas Lintas 4 Level Pasar
 # -----------------------------------------------------------------------------
@@ -88,7 +94,7 @@ with c_q1a:
         title="Median Harga Naik Bertingkat 2,09× dari Produsen ke Pasar Modern",
     )
     fig_q1_med.update_layout(showlegend=False, height=380, yaxis_tickformat=",.0f")
-    st.plotly_chart(fig_q1_med, use_container_width=True)
+    st.plotly_chart(fig_q1_med, width="stretch")
 
 with c_q1b:
     fig_q1_freq = px.bar(
@@ -103,7 +109,7 @@ with c_q1b:
         title="Pasar Tradisional Berubah pada 57,3% Hari Kerja — Paling Volatil",
     )
     fig_q1_freq.update_layout(showlegend=False, height=380, yaxis_range=[0, 100])
-    st.plotly_chart(fig_q1_freq, use_container_width=True)
+    st.plotly_chart(fig_q1_freq, width="stretch")
 
 # -----------------------------------------------------------------------------
 # Pertanyaan 2: Pola Musiman, Musim Hujan, dan Hari Besar
@@ -165,7 +171,7 @@ fig_q2.update_layout(
     legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
     height=410,
 )
-st.plotly_chart(fig_q2, use_container_width=True)
+st.plotly_chart(fig_q2, width="stretch")
 
 # -----------------------------------------------------------------------------
 # Pertanyaan 3: Selisih / Markup Antar Level Pasar & Kapan Margin Melebar
@@ -204,7 +210,7 @@ if "markup_thd_produsen" in df_filtered.columns:
         title="Margin terhadap Produsen Melebar Tajam Saat Krisis Pasokan 2022 & Hujan Ekstrem 2025",
     )
     fig_q3.update_layout(height=390, yaxis_tickformat=",.0f", hovermode="x unified")
-    st.plotly_chart(fig_q3, use_container_width=True)
+    st.plotly_chart(fig_q3, width="stretch")
 
 # -----------------------------------------------------------------------------
 # Seksi Khusus: Ringkasan Temuan Model Prediksi & Feature Importance
@@ -270,7 +276,7 @@ if metrics:
                 title=f"Interaksi Harga×Musim Hujan (55,7%) & Hujan 7H (7,7%) Mendominasi {best_model}",
             )
             fig_fi.update_layout(showlegend=False, height=440, margin=dict(l=20, r=20, t=50, b=20))
-            st.plotly_chart(fig_fi, use_container_width=True)
+            st.plotly_chart(fig_fi, width="stretch")
 
     with c_ml2:
         if results:
@@ -286,12 +292,23 @@ if metrics:
                     }
                 )
             st.subheader("Perbandingan Kinerja 5 Model")
-            st.dataframe(pd.DataFrame(rows_res), use_container_width=True, hide_index=True)
+            st.dataframe(pd.DataFrame(rows_res), width="stretch", hide_index=True)
             st.caption(
                 "Seluruh model pohon mengalahkan baseline Naive Persistence (Test MAE Rp3.340,43) dan "
                 "Ridge Regression (Test MAE Rp3.353,21). Sembilan dari 10 galat terbesar muncul pada Sep–Des 2025 "
                 "saat curah hujan 7 hari menembus >100 mm hingga 368,5 mm."
             )
+
+            ablasi = metrics.get("eksperimen_ablasi_m13", {})
+            hasil_ablasi = ablasi.get("hasil", []) if isinstance(ablasi, dict) else []
+            terbaik_ablasi = next((h for h in hasil_ablasi if h.get("eksperimen") == "V2_MeanRev_14f_LGB"), None)
+            if terbaik_ablasi:
+                st.info(
+                    f"**Temuan Ablasi M13 (*Mean-Reversion*):** Penambahan 3 fitur koreksi pasca-lonjakan "
+                    f"(`Deviasi_Lag1_MA7`, `Momentum_Lag1_Lag5`, `Spread_Trad_PB_Lag1`) menurunkan galat uji "
+                    f"**LightGBM** ke MAE **{format_rupiah(terbaik_ablasi['test']['MAE'])}** "
+                    f"(MAPE **{terbaik_ablasi['test']['MAPE']:.2f}%**, R² **{terbaik_ablasi['test']['R2']:.4f}**)."
+                )
 else:
     st.info("File `models/metrics.json` belum tersedia.")
 

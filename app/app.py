@@ -39,15 +39,20 @@ with col_info3:
 
 st.divider()
 st.subheader("Navigasi Halaman Dashboard")
+st.caption("Pilih halaman langsung dari tombol di bawah atau melalui menu sidebar kiri. Filter Global di sidebar berlaku pada Halaman 1–3.")
 c1, c2, c3, c4 = st.columns(4)
 with c1:
     st.markdown("**1. Ringkasan KPI**\n\nKartu KPI berpembanding dan deret waktu beranotasi per tingkat pasar.")
+    st.page_link("pages/01_Ringkasan_KPI.py", label="Buka Ringkasan KPI", icon="📊", width="stretch")
 with c2:
     st.markdown("**2. Analisis Mendalam**\n\nEksplorasi visualisasi lanjutan (heatmap, violin, treemap, scatter, dll.).")
+    st.page_link("pages/02_Analisis_Mendalam.py", label="Buka Analisis Mendalam", icon="🔬", width="stretch")
 with c3:
     st.markdown("**3. Storytelling**\n\nTemuan utama menjawab pertanyaan analitik & rekomendasi TPID/pedagang/konsumen.")
+    st.page_link("pages/03_Storytelling.py", label="Buka Storytelling", icon="📖", width="stretch")
 with c4:
     st.markdown("**4. Prediksi Harga**\n\nSimulasi prediksi harga cabai harian dengan model ML terbaik.")
+    st.page_link("pages/04_Prediksi_Harga.py", label="Buka Prediksi Harga", icon="🤖", width="stretch")
 
 st.divider()
 st.subheader("Ringkasan Harga per Kategori Pasar (Sesuai Filter Global)")
@@ -80,4 +85,4 @@ else:
     for kolom in ["Rata-rata (Rp/kg)", "Median (Rp/kg)", "Minimum (Rp/kg)", "Maksimum (Rp/kg)", "Std. Deviasi (Rp/kg)"]:
         ringkas_tampil[kolom] = ringkas_tampil[kolom].map(format_rupiah)
 
-    st.dataframe(ringkas_tampil, use_container_width=True, hide_index=True)
+    st.dataframe(ringkas_tampil, width="stretch", hide_index=True)
