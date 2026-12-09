@@ -67,6 +67,19 @@ streamlit run app/app.py
 
 Untuk mereproduksi seluruh alur riset dari pembersihan hingga *error analysis*, jalankan notebook di folder `notebooks/` **secara berurutan (`01` → `07`)** menggunakan `random_state = 42`.
 
+## Ringkasan Performa Model & Ablasi (Minggu 13–14)
+
+- **Model Produksi Terpilih (`models/best_model.joblib`):** **Random Forest** (12 fitur bebas *leakage*, target selisih harga harian $\Delta y_t$) — `CV MAE = Rp2.298,16`, `Test MAE = Rp3.335,39`, `MAPE = 6,85%`, $R^2 = 0{,}9092$ (akurasi pada **hari tenang** `n=212`: `MAE = Rp1.289,10`, `MAPE = 3,36%`).
+- **Hasil Eksperimen Ablasi M13 (`V2_MeanRev_14f_LGB`):** Penambahan 3 fitur koreksi pasca-lonjakan (*mean-reversion* $\le \text{H-1}$) pada **LightGBM** menurunkan galat uji *out-of-time* ke **`Test MAE = Rp3.268,58`**, `RMSE = Rp5.465,66`, **`MAPE = 6,72%`**, dan **$R^2 = 0{,}9122$**.
+
+## Dokumentasi Laporan Akhir, Presentasi, & Jurnal Target
+
+| Kategori | Dokumen Utama | Penanggung Jawab |
+|---|---|---|
+| **Laporan Akhir & Tata Kelola** | `docs/bab_da_dame.md`, `docs/bab_ds_daniel.md`, `docs/pernyataan-ai.md`, `docs/data-dictionary.md`, `docs/laporan-kualitas-data.md`, `models/model-card.md`, `docs/laporan-uji-pengguna.md` *(K7 menyusul)* | Dame & Daniel |
+| **Presentasi Akhir (CP5)** | `docs/outline-presentasi.md`, `docs/presentasi-cp5-kelompok-25.pdf` (`0,54 MB`) | Dame & Daniel |
+| **Naskah Jurnal SINTA 2 (RESTI)** | `paper/jurnal-target.md`, `paper/draf-lengkap.md`, `paper/checklist-submission.md`, `paper/laporan-similarity.md` | Daniel & Dame |
+
 ## Alur kerja
 
-Semua perubahan lewat **pull request** melalui branch fitur tersendiri (dilarang push langsung ke `main`), menggunakan format *Conventional Commits* + nomor issue serta wajib review oleh anggota tim sebelum merge. Panduan kontribusi lengkap: [CONTRIBUTING.md](CONTRIBUTING.md). Laporan mingguan: [reports/weekly/](reports/weekly/).
+Semua perubahan lewat **pull request** melalui branch fitur tersendiri (dilarang push langsung ke `main`), menggunakan format *Conventional Commits* + nomor issue serta wajib review oleh anggota tim sebelum merge. Rilis checkpoint repositori: `v0.1-cp1` → `v0.2-cp2` → `v0.3-cp3` → `v0.4-cp4` → `v1.0-final` (*Code Freeze*). Panduan kontribusi lengkap: [CONTRIBUTING.md](CONTRIBUTING.md). Laporan mingguan: [reports/weekly/](reports/weekly/).
