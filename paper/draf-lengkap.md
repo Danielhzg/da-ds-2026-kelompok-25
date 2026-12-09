@@ -1,4 +1,4 @@
-> **Draf Lengkap Naskah Jurnal (Konsolidasi Minggu 13 — Siap Konsultasi Dosen)**  
+> **Draf Lengkap Naskah Jurnal (Revisi Minggu 14 — Siap Uji Similarity & Konversi Template Word RESTI)**  
 > **Jurnal Target:** *Jurnal RESTI (Rekayasa Sistem dan Teknologi Informasi)* — Terakreditasi SINTA 2 (IAII, e-ISSN `2580-0760`)  
 > **Sumber Gabungan:** `paper/01_pendahuluan_metode_hasil.md` (Daniel Haganta Ginting), `paper/02_abstrak_pembahasan_kesimpulan.md` (Dame Sisri Rumapea), serta pembaruan eksperimen ablasi Minggu 13 (`models/metrics.json`, *single source of truth* dari `warehouse/cabai_medan.db`).
 
@@ -18,7 +18,7 @@
 
 Fluktuasi harga cabai merah keriting merupakan penyumbang utama inflasi kelompok *volatile foods* di Kota Medan akibat sifat komoditas yang mudah rusak, sensitivitas terhadap anomali curah hujan, serta rantai pasok empat tingkat. Penelitian ini mengembangkan sistem terintegrasi berbasis *Data Warehouse* skema bintang SQLite yang memadukan data harga harian Pusat Informasi Harga Pangan Strategis (PIHPS) Bank Indonesia lintas empat tingkat pasar (Produsen, Pedagang Besar, Pasar Tradisional, dan Pasar Modern) dengan data cuaca historis Open-Meteo periode 2019–2026, menghasilkan 6.352 observasi bersih. Lima pendekatan pemodelan berbasis target perubahan harga harian ($\Delta y_t$)—*Naive Persistence*, *Ridge Regression*, *Random Forest*, *XGBoost*, dan *LightGBM*—dievaluasi secara kronologis menggunakan *TimeSeriesSplit* lima lipatan bebas kebocoran data pada set latih (*n* = 1.286) dan diuji *out-of-time* pada data 2025–2026 (*n* = 282). *Random Forest* terpilih sebagai model produksi berdasarkan CV MAE terendah sebesar Rp2.298,16/kg (Test MAE Rp3.335,39/kg; MAPE 6,85%), sementara pada hari tenang akurasi mencapai MAE Rp1.289,10/kg (MAPE 3,36%). Eksperimen ablasi lanjutan dengan menambahkan fitur koreksi pasca-lonjakan (*mean-reversion*) menurunkan galat uji *LightGBM* dari MAE Rp3.322,42/kg menjadi Rp3.268,58/kg (MAPE 6,72%; $R^2 = 0{,}9122$). Seluruh analitik dan simulasi prediksi dioperasionalkan dalam aplikasi *dashboard* Streamlit multipage untuk mendukung pengendalian inflasi daerah.
 
-**Kata Kunci:** cabai merah keriting, *data warehouse* skema bintang, *random forest*, *lightgbm*, prediksi perubahan harga, inflasi pangan, Kota Medan
+**Kata Kunci:** cabai merah keriting, *data warehouse* skema bintang, *random forest*, *lightgbm*, prediksi perubahan harga, inflasi pangan
 
 ---
 
@@ -26,7 +26,7 @@ Fluktuasi harga cabai merah keriting merupakan penyumbang utama inflasi kelompok
 
 Price volatility of curly red chili is a major driver of *volatile foods* inflation in Medan City due to its perishable nature, sensitivity to rainfall anomalies, and a four-tier supply chain. This study builds an integrated decision-support system anchored on a SQLite star-schema Data Warehouse combining daily price records from Bank Indonesia's Strategic Food Price Information Center (PIHPS) across four market levels (Producer, Wholesaler, Traditional Market, and Modern Market) with Open-Meteo historical weather records from 2019 to 2026, yielding 6,352 clean observations. Five daily price-change ($\Delta y_t$) forecasting approaches—*Naive Persistence*, *Ridge Regression*, *Random Forest*, *XGBoost*, and *LightGBM*—are evaluated chronologically using five-fold *TimeSeriesSplit* without data leakage on the training set (*n* = 1,286) and tested out-of-time on 2025–2026 data (*n* = 282). *Random Forest* is selected as the primary model based on the lowest ML cross-validation MAE of IDR 2,298.16/kg (test MAE IDR 3,335.39/kg; MAPE 6.85%), reaching high precision on calm days (MAE IDR 1,289.10/kg; MAPE 3.36%). A follow-up ablation study incorporating post-spike mean-reversion features further reduces *LightGBM* out-of-time test error from IDR 3,322.42/kg to IDR 3,268.58/kg (MAPE 6.72%; $R^2 = 0.9122$). All supply-chain analytics and live forecasting modules are deployed in a multipage Streamlit dashboard to support regional inflation control.
 
-**Keywords:** curly red chili, star-schema data warehouse, random forest, lightgbm, price-change forecasting, food inflation, Medan City
+**Keywords:** curly red chili, star-schema data warehouse, random forest, lightgbm, price-change forecasting, food inflation
 
 ---
 
