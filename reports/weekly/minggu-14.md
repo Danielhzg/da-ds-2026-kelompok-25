@@ -8,11 +8,12 @@ Status  : Hijau
 | Target minggu ini | Status (selesai/sebagian/belum) | Bukti |
 |---|---|---|
 | Merge PR M13 Daniel (`paper/draf-lengkap-m13` & laporan M5–M8 `docs/laporan-mingguan-m05-m08`) ke `main` | selesai | [PR #15](https://github.com/Danielhzg/da-ds-2026-kelompok-25/pull/15) (`8d5c53e`) & [PR #16](https://github.com/Danielhzg/da-ds-2026-kelompok-25/pull/16) (`43f5120`) |
-| `K8` — Perbaikan UI pasca-uji (`use_container_width` $\to$ `width="stretch"` 0 sisa, format `NumberColumn`) & audit kepatuhan RESTI (`paper/checklist-submission.md`) | selesai (siap/proses merge PR) | [PR #17](https://github.com/Danielhzg/da-ds-2026-kelompok-25/pull/17) (branch `feat/perbaikan-ui-m13`, commits `d6b8bbf`, `d60fcf3`) |
-| `K9` — Bab DA laporan akhir (`docs/bab_da_dame.md`), kerangka presentasi (`docs/outline-presentasi.md`), & slide CP5 (`docs/presentasi-cp5-kelompok-25.pdf`, 0,54 MB) | selesai (siap/proses merge PR) | [PR #18](https://github.com/Danielhzg/da-ds-2026-kelompok-25/pull/18) (branch `docs/laporan-slide-m14`, commit `7227b55`) |
-| `D8` — Bab DS laporan akhir (`docs/bab_ds_daniel.md`), pernyataan AI (`docs/pernyataan-ai.md`), revisi minor `paper/draf-lengkap.md`, pra-audit `paper/laporan-similarity.md`, finalisasi `README.md`, & laporan M14 | selesai (PR terbuka untuk review Dame) | Branch `docs/finalisasi-m14` (commit `0fde5a1` & commit finalisasi dokumentasi) |
-| `K7` — Uji kegunaan aplikasi publik bersama 3–5 pengguna (`docs/laporan-uji-pengguna.md`) | proses | Aplikasi live https://cabai-medan-k25.streamlit.app/; laporan menyusul dari Dame segera setelah hasil responden terkumpul |
-| Pemasangan tag *Code Freeze* (`v1.0-final`) pada `main` | siap dirilis | Menunggu konfirmasi *merge* PR #17, PR #18, dan PR `D8` ke `main` agar seluruh artefak final tercakup |
+| `K8` — Perbaikan UI pasca-uji (`use_container_width` $\to$ `width="stretch"` 0 sisa, format `NumberColumn`) & audit kepatuhan RESTI (`paper/checklist-submission.md`) | selesai | [PR #17](https://github.com/Danielhzg/da-ds-2026-kelompok-25/pull/17) (`43f3370`, branch `feat/perbaikan-ui-m13`) |
+| `K9` — Bab DA laporan akhir (`docs/bab_da_dame.md`), kerangka presentasi (`docs/outline-presentasi.md`), & slide CP5 (`docs/presentasi-cp5-kelompok-25.pdf`, 0,54 MB) | selesai | [PR #18](https://github.com/Danielhzg/da-ds-2026-kelompok-25/pull/18) (`098725e`, branch `docs/laporan-slide-m14`) |
+| `D8` — Bab DS laporan akhir (`docs/bab_ds_daniel.md`), pernyataan AI (`docs/pernyataan-ai.md`), revisi `paper/draf-lengkap.md`, pra-audit `paper/laporan-similarity.md`, finalisasi `README.md`, & laporan M14 | selesai | [PR #19](https://github.com/Danielhzg/da-ds-2026-kelompok-25/pull/19) (`f03633d`, branch `docs/finalisasi-m14`) |
+| `D9` (Persiapan Awal M15) — Konversi naskah Word 2 kolom Jurnal RESTI (`paper/naskah-final.docx`, 11 hal. A4) | selesai | [PR #20](https://github.com/Danielhzg/da-ds-2026-kelompok-25/pull/20) (`5025ba8`, branch `paper/naskah-final-docx`) |
+| `K7` — Uji kegunaan aplikasi publik bersama pengguna (`docs/laporan-uji-pengguna.md`) | catatan penutup | Aplikasi live https://cabai-medan-k25.streamlit.app/; perbaikan UI (`K8`) sudah diterapkan di dashboard, laporan tertulis disusulkan Dame bila tersedia sebelum demo |
+| Pemasangan tag *Code Freeze* (`v1.0-final`) pada `main` | selesai | Tag `v1.0-final` terpasang resmi di GitHub (`f03633d` + PR #20 ter-merge) |
 
 ## 2. Kontribusi anggota
 
@@ -31,17 +32,17 @@ Status  : Hijau
 
 | Bagian naskah | Penanggung jawab | % selesai |
 |---|---|---|
-| Draf Lengkap Naskah Jurnal RESTI (`paper/draf-lengkap.md`: 5.153 kata, Abstrak 186/200 kata, 6 kata kunci, `[1]`–`[25]` IEEE sinkron 100%) | Daniel Haganta Ginting & Dame Sisri Rumapea | 95% |
+| Draf Lengkap & Naskah Word Jurnal RESTI (`paper/draf-lengkap.md` & `paper/naskah-final.docx`: 11 hal. A4 2 kolom, `[1]`–`[25]` IEEE sinkron 100%) | Daniel Haganta Ginting & Dame Sisri Rumapea | 100% (siap tinjau OJS) |
 | Checklist *Author Guidelines* RESTI (`paper/checklist-submission.md`) | Dame Sisri Rumapea | 100% |
-| Pra-audit orisinalitas internal (`paper/laporan-similarity.md`: pengulangan 10-gram `0,49%`, siap cek resmi Turnitin saat `.docx` final) | Daniel Haganta Ginting | 90% |
+| Pra-audit orisinalitas (`paper/laporan-similarity.md`: pengulangan 10-gram `0,49%`, uji sampel frasa web `0` duplikasi verbatim, siap pindai Turnitin prodi) | Daniel Haganta Ginting | 100% (siap pindai Turnitin dosen/prodi) |
 
 ## 5. Kendala dan bantuan yang dibutuhkan
 
-- Dokumen uji kegunaan 3–5 pengguna (`K7`: `docs/laporan-uji-pengguna.md`) masih menunggu rekap hasil responden nyata dari Kak Dame sebelum dapat digabungkan ke `main`.
-- Sebelum merilis tag **`v1.0-final`** (*Code Freeze*), pastikan PR #17, PR #18, dan PR `docs/finalisasi-m14` sudah di-**Merge** seluruhnya ke `main`.
+- Seluruh PR kode, model ML, aplikasi Streamlit 5 halaman, laporan akhir DA/DS, slide CP5, dan naskah Word Jurnal RESTI (`PR #5` s.d. `PR #20`) telah ter-merge rapi ke `main`.
+- Mahasiswa tidak memiliki akun mandiri *Turnitin*, sehingga pemindaian resmi akan dijalankan melalui akun dosen/prodi sebelum pengunggahan OJS Jurnal RESTI.
 
 ## 6. Rencana minggu depan (Minggu 15: 14/12 - 20/12/2026 — CP5 Presentasi Akhir)
 
 | Nama | Rencana tugas | Target Luaran |
 |---|---|---|
-| Daniel Haganta Ginting & Dame Sisri Rumapea | Pemutakhiran daftar pustaka ke Zotero/Mendeley bertautan DOI ($\ge 80\%$ mutakhir), konversi final ke template Word resmi Jurnal RESTI (`paper/naskah-final.docx`), unggah uji resmi *Turnitin/iThenticate* ($\le 20\%$), latihan demo live 12 menit, presentasi akhir **CP5** & tanya jawab individu, serta *peer assessment* | `D9` & `K10` (CP5 & Naskah Final) |
+| Daniel Haganta Ginting & Dame Sisri Rumapea | Tinjauan akhir `paper/naskah-final.docx` bersama dosen, pemindaian resmi *Turnitin/iThenticate* melalui akun institusi ($\le 20\%$), presentasi akhir **CP5** 12 menit + demo live `cabai-medan-k25.streamlit.app`, tanya jawab individu, serta *peer assessment* | `D9` & `K10` (CP5 & Naskah Final) |
