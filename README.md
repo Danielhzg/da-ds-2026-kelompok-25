@@ -10,6 +10,7 @@ Proyek Terintegrasi Data Analitik & Data Science — **Kelompok 25** — IT Del
 ## Aplikasi Online (Live Demo)
 
 - **URL Publik Streamlit Cloud:** https://cabai-medan-k25.streamlit.app/
+- **Video Demo Aplikasi:** https://youtu.be/V6W1a_XhWD8
 - **Sumber Data Live:** SQLite *Data Warehouse* (`warehouse/cabai_medan.db` melalui view `v_harga_lengkap`) dan artefak model `models/best_model.joblib` (`Random Forest`) + `models/baseline_ridge.joblib`.
 - **Halaman Tersedia:**
   1. `01_Ringkasan_KPI.py` — 5 kartu KPI berpembanding & deret waktu beranotasi.
@@ -76,7 +77,7 @@ Untuk mereproduksi seluruh alur riset dari pembersihan hingga *error analysis*, 
 
 | Kategori | Dokumen Utama | Penanggung Jawab |
 |---|---|---|
-| **Laporan Akhir & Tata Kelola** | `docs/bab_da_dame.md`, `docs/bab_ds_daniel.md`, `docs/pernyataan-ai.md`, `docs/data-dictionary.md`, `docs/laporan-kualitas-data.md`, `models/model-card.md` | Dame & Daniel |
+| **Laporan Akhir & Tata Kelola** | `docs/laporan-akhir-kelompok-25.pdf` (Laporan Akhir terpadu 23 hlm.), `docs/bab_da_dame.md`, `docs/bab_ds_daniel.md`, `docs/laporan-uji-pengguna.md`, `docs/pernyataan-ai.md`, `docs/data-dictionary.md`, `docs/laporan-kualitas-data.md`, `models/model-card.md` | Dame & Daniel |
 | **Presentasi Akhir (CP5)** | `docs/outline-presentasi.md`, `docs/presentasi-cp5-kelompok-25.pdf` (`0,54 MB`) | Dame & Daniel |
 | **Naskah Jurnal SINTA 2 (RESTI)** | `paper/jurnal-target.md`, `paper/draf-lengkap.md`, `paper/naskah-final.docx` (11 hal. A4 2 kolom), `paper/checklist-submission.md`, `paper/laporan-similarity.md` | Daniel & Dame |
 
