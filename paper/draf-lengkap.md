@@ -1,4 +1,4 @@
-> **Draf Lengkap Naskah Jurnal (Revisi Minggu 14 — Siap Uji Similarity & Konversi Template Word RESTI)**  
+> **Draf Lengkap Naskah Jurnal (Versi Final CP5 — Siap Submisi Jurnal RESTI)**  
 > **Jurnal Target:** *Jurnal RESTI (Rekayasa Sistem dan Teknologi Informasi)* — Terakreditasi SINTA 2 (IAII, e-ISSN `2580-0760`)  
 > **Sumber Gabungan:** `paper/01_pendahuluan_metode_hasil.md` (Daniel Haganta Ginting), `paper/02_abstrak_pembahasan_kesimpulan.md` (Dame Sisri Rumapea), serta pembaruan eksperimen ablasi Minggu 13 (`models/metrics.json`, *single source of truth* dari `warehouse/cabai_medan.db`).
 
@@ -9,7 +9,7 @@
 *(Integration of Star-Schema Data Warehouse and Daily Price-Change Ensemble Models for Price Analytics and Forecasting of Curly Red Chili in Medan City)*
 
 **Dame Sisri Rumapea¹, Daniel Haganta Ginting², Oppir Hutapea³**  
-¹,²Program Studi S1 Sistem Informasi / Informatika, Institut Teknologi Del, Laguboti, Toba, Sumatera Utara, Indonesia  
+¹,²Program Studi Sarjana Terapan (D-IV) Teknologi Rekayasa Perangkat Lunak, Institut Teknologi Del, Laguboti, Toba, Sumatera Utara, Indonesia  
 ³Dosen Pengampu Proyek Terintegrasi Data Analitik & Data Science, Institut Teknologi Del, Laguboti, Toba, Sumatera Utara, Indonesia
 
 ---

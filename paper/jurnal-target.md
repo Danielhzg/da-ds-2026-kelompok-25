@@ -23,4 +23,4 @@
 - [x] Website resmi jurnal (`https://jurnal.iaii.or.id/index.php/RESTI`) cocok dengan identitas penerbit IAII
 - [x] Tidak ada janji terbit instan tanpa review serta memiliki proses *double-blind peer review* dan rincian APC transparan
 - [x] Panduan penulis dan template resmi ditinjau (gaya sitasi IEEE, A4, abstrak maks 250 kata)
-- [ ] Konversi akhir draf naskah lengkap ke template Word resmi Jurnal RESTI dan persetujuan final dosen pembimbing sebelum submisi
+- [x] Konversi akhir draf naskah lengkap ke format Word 2 kolom Jurnal RESTI (`paper/naskah-final.docx`, 11 halaman A4) telah selesai; siap ditinjau bersama dosen pembimbing sebelum submisi OJS
